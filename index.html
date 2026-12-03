@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolcott Tech Girls Basketball Schedule</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #343434; color: #222; }
+body::before, body::after { content: ""; position: fixed; top: 0; bottom: 0; width: 13%; background: url("ballsitemargin.webp") center / cover no-repeat; pointer-events: none; }
+body::before { left: 0; }
+body::after { right: 0; }
+main { position: relative; z-index: 1; width: 74%; margin: auto; display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: white; }
+.schedule-wrap { position: relative; flex: 1; min-height: 0; isolation: isolate; }
+iframe { display: block; height: 100%; width: 100%; border: 0; background: white; }
+
+footer { padding: 8px 12px; text-align: center; font-size: 13px; background: #f5f5f5; }
+a { color: #174a85; }
+@media (max-width: 850px) { main { width: 100%; } body::before, body::after { display: none; }  }
+@media (max-width: 550px) { main { width: 100%; } body::before, body::after { display: none; } }
+</style>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+<div class="schedule-wrap">
+<iframe id="schedule" title="Wolcott Tech Girls Basketball Schedule" src="https://ciac.fpsports.org/DashboardSchedule.aspx?Status=0&amp;SchoolID=119&amp;SportID=3_1015_5&amp;QuickFilter=3"></iframe>
+</div>
+<footer>Schedule refreshes every 5 minutes. <a href="https://ciac.fpsports.org/DashboardSchedule.aspx?Status=0&amp;SchoolID=119&amp;SportID=3_1015_5&amp;QuickFilter=3" target="_blank" rel="noopener noreferrer">Open official CIAC schedule</a></footer>
+</main>
+<script>
+const schedule = document.getElementById('schedule');
+const source = schedule.src;
+setInterval(() => { schedule.src = source; }, 300000);
+</script>
+<div id="game" aria-label="Basketball mini-game">
+<div id="board" aria-label="Scoreboard"><div id="clock" class="digits" role="timer"></div><div id="points" class="digits" role="status"></div></div>
+<div id="hoop" aria-hidden="true"><img id="net" src="net.webp" alt=""><img id="rim" src="rim.webp" alt=""></div>
+<div id="game-hint">Flick ball to shoot!</div><button id="ball" aria-label="Drag and flick basketball"><img src="ball.webp" alt="" draggable="false"></button></div>
+<button id="game-toggle">Hide game</button><script src="game.js"></script>
+</body>
+</html>
