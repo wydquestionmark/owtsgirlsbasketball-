@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athletics Schedule</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100dvh;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe
+        id="schedule"
+        title="Live Athletics Schedule"
+        src="https://ciac.fpsports.org/DashboardSchedule.aspx?Status=0&SchoolID=119&SportID=3_1015_5&QuickFilter=3">
+    </iframe>
+
+    <script>
+        // Automatically refresh every 5 minutes.
+        setInterval(() => {
+            const schedule = document.getElementById("schedule");
+            schedule.src = schedule.src;
+        }, 300000);
+    </script>
+
+</body>
+</html>
